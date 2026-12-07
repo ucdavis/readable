@@ -151,8 +151,12 @@ When you want to specify your own DB connection, provide it by setting the `DB_C
 AI-backed remediation is enabled when `OPENAI_API_KEY` is set. If it is not set, the app uses local “sample” implementations (useful for development/tests).
 
 - `OPENAI_API_KEY`: enables OpenAI-backed services
-- `OPENAI_ALT_TEXT_MODEL`: model for image alt text generation (default: `gpt-5-mini`)
-- `OPENAI_PDF_TITLE_MODEL`: model for PDF title generation (default: `gpt-5-mini`)
+- `OPENAI_ALT_TEXT_MODEL` selects the model for alt text and image-purpose classification.
+- `OPENAI_PDF_TITLE_MODEL` selects the model for document titles.
+- `OPENAI_PDF_TABLE_CLASSIFICATION_MODEL` selects the model for table classification.
+- `OPENAI_PDF_CHARACTER_ENCODING_MODEL` selects the model for character encoding repair.
+
+Each model setting defaults to `gpt-6-luna` when omitted.
 
 ### Observability (OpenTelemetry / OTLP)
 

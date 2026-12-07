@@ -13,13 +13,15 @@ namespace server.core.Ingest;
 
 public static class IngestServiceCollectionExtensions
 {
+    internal const string DefaultRemediationModel = "gpt-6-luna";
+
     /// <summary>
     /// Registers the PDF ingest pipeline (blob read, PDF processing, autotagging, and remediation).
     /// </summary>
     /// <remarks>
     /// When PDF remediation is enabled, OpenAI-backed services are required for title and alt text generation.
-    /// Model selection can be overridden via <c>OPENAI_ALT_TEXT_MODEL</c>, <c>OPENAI_PDF_TITLE_MODEL</c>, and
-    /// <c>OPENAI_PDF_TABLE_CLASSIFICATION_MODEL</c>.
+    /// Model selection can be overridden via <c>OPENAI_ALT_TEXT_MODEL</c>, <c>OPENAI_PDF_TITLE_MODEL</c>,
+    /// <c>OPENAI_PDF_TABLE_CLASSIFICATION_MODEL</c>, and <c>OPENAI_PDF_CHARACTER_ENCODING_MODEL</c>.
     /// When Adobe PDF Services is enabled, credentials must be provided via environment variables
     /// or configuration settings.
     /// </remarks>
@@ -163,25 +165,25 @@ public static class IngestServiceCollectionExtensions
                     configuration["OPENAI_ALT_TEXT_MODEL"]
                     ?? configuration["OpenAI:AltTextModel"]
                     ?? configuration["OpenAI__AltTextModel"]
-                    ?? "gpt-5-mini";
+                    ?? DefaultRemediationModel;
 
                 var pdfTitleModel =
                     configuration["OPENAI_PDF_TITLE_MODEL"]
                     ?? configuration["OpenAI:PdfTitleModel"]
                     ?? configuration["OpenAI__PdfTitleModel"]
-                    ?? "gpt-5-mini";
+                    ?? DefaultRemediationModel;
 
                 var pdfTableClassificationModel =
                     configuration["OPENAI_PDF_TABLE_CLASSIFICATION_MODEL"]
                     ?? configuration["OpenAI:PdfTableClassificationModel"]
                     ?? configuration["OpenAI__PdfTableClassificationModel"]
-                    ?? "gpt-5-mini";
+                    ?? DefaultRemediationModel;
 
                 var pdfCharacterEncodingModel =
                     configuration["OPENAI_PDF_CHARACTER_ENCODING_MODEL"]
                     ?? configuration["OpenAI:PdfCharacterEncodingModel"]
                     ?? configuration["OpenAI__PdfCharacterEncodingModel"]
-                    ?? "gpt-5-mini";
+                    ?? DefaultRemediationModel;
 
                 return new OpenAiRemediationConfig(
                     apiKey,

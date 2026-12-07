@@ -136,13 +136,13 @@ public sealed class PdfProcessorOpenDataLoaderExternalTests
             IAltTextService altText = useLiveAi
                 ? new OpenAIAltTextService(
                     configuration["OPENAI_API_KEY"]!,
-                    configuration["OPENAI_ALT_TEXT_MODEL"] ?? "gpt-5-mini",
+                    configuration["OPENAI_ALT_TEXT_MODEL"] ?? IngestServiceCollectionExtensions.DefaultRemediationModel,
                     configuration["OPENAI_ENDPOINT"])
                 : new FakeAltTextService();
             IPdfTitleService title = useLiveAi
                 ? new OpenAIPdfTitleService(
                     configuration["OPENAI_API_KEY"]!,
-                    configuration["OPENAI_PDF_TITLE_MODEL"] ?? "gpt-5-mini",
+                    configuration["OPENAI_PDF_TITLE_MODEL"] ?? IngestServiceCollectionExtensions.DefaultRemediationModel,
                     configuration["OPENAI_ENDPOINT"])
                 : new FakePdfTitleService();
             var remediation = new PdfRemediationProcessor(
